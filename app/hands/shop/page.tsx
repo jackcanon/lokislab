@@ -17,7 +17,10 @@ function offer() {
   const contents = env.HANDS_CONTENTS?.trim();
   const shipping = env.HANDS_SHIPPING?.trim();
   const returns = env.HANDS_RETURNS?.trim();
-  if (!/^https:\/\/(buy\.stripe\.com\/[a-zA-Z0-9]+|square\.link\/u\/[a-zA-Z0-9]+)$/.test(url)
+  const live = /^https:\/\/buy\.stripe\.com\/[a-zA-Z0-9]+$/.test(url);
+  const test = /^https:\/\/buy\.stripe\.com\/test_[a-zA-Z0-9]+$/.test(url);
+  const production = env.VERCEL_ENV === 'production';
+  if (!(production ? live : test)
       || !Number.isSafeInteger(cents) || cents <= 0 || !contents || !shipping || !returns) return null;
   return { url, contents, shipping, returns, price: (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' }) };
 }
@@ -43,7 +46,7 @@ export default function Store() {
               <dl className="my-5 space-y-3">{[['In the box', item.contents], ['Shipping', item.shipping], ['Returns', item.returns]].map(([label, value]) => (
                 <div key={label}><dt className="font-bold">{label}</dt><dd>{value}</dd></div>
               ))}</dl>
-              <a className="block rounded bg-[#184b39] p-4 text-center font-semibold text-white" href={item.url}>Continue to secure checkout ↗</a>
+              <a className="block rounded bg-[#184b39] p-4 text-center font-semibold text-white" href={item.url}>Continue to Stripe Checkout ↗</a>
             </>
           ) : (
             <div className="border-y border-[#184b39]/30 py-5">
