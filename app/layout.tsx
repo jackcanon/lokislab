@@ -75,6 +75,7 @@ export default function RootLayout({
               <Link href="/test" className="hover:text-[#b74627] transition-colors">
                 Test
               </Link>
+              <Link href="/hands" className="hover:text-[#b74627] transition-colors">Hands</Link>
               <Link href="/guides/hermes-day-one" className="hover:text-[#b74627] transition-colors">
                 Guides
               </Link>
