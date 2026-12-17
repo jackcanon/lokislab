@@ -6,7 +6,7 @@ import catalog from '@/data/radar/catalog.json';
 import projects from '@/data/radar/projects.json';
 import feed from '@/data/radar/feed.json';
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: MetadataRoute.Sitemap = ['/', '/about', '/news', '/radar', '/radar/projects', '/test', '/test/results', '/authors/jack', '/guides/hermes-day-one', ...HERMES_OS.map(o => `/guides/hermes-day-one/${o.slug}`)].map(path => ({url: `${siteURL}${path}`}));
+  const pages: MetadataRoute.Sitemap = ['/', '/hands', '/hands/shop', '/about', '/news', '/radar', '/radar/projects', '/test', '/test/results', '/authors/jack', '/guides/hermes-day-one', ...HERMES_OS.map(o => `/guides/hermes-day-one/${o.slug}`)].map(path => ({url: `${siteURL}${path}`}));
   return [
     ...pages,
     ...articleList().map(a => ({url: `${siteURL}${a.href}`, lastModified: isoDate(a.publishedAt || a.date)})),

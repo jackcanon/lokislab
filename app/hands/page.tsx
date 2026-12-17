@@ -14,10 +14,10 @@ export default function Hands() {
       <section className="bg-[#102b21] text-[#ece5d8]">
         <div className="mx-auto grid max-w-7xl items-center md:grid-cols-2">
           <div className="px-6 py-12 lg:px-12">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#ffa47c]">Loki’s Hands · Prototype</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-[#ffa47c]">Loki’s Hands · Open source · MIT</p>
             <h1 className="my-6 font-serif text-5xl font-bold leading-none tracking-tight lg:text-7xl">Give your AI<br />agents hands.</h1>
-            <p className="max-w-md text-lg leading-relaxed">Test software on a second computer with a supervised USB controller. The code is free, and you can try the simulator without hardware.</p>
-            <a className="mt-8 inline-block rounded bg-[#ece5d8] px-5 py-3 font-semibold text-[#184b39] hover:bg-white" href="#how">How it works ↓</a>
+            <p className="max-w-md text-lg leading-relaxed">Test software on a second computer with a supervised USB controller. The software and firmware are open source under the MIT License. Try the simulator for free or build your own controller.</p>
+            <Link className="mt-8 inline-block rounded bg-[#ece5d8] px-5 py-3 font-semibold text-[#184b39] hover:bg-white" href="/hands/shop">Shop the controller →</Link>
             <a className="ml-4 inline-block py-3 font-semibold underline underline-offset-4" href="https://github.com/jackcanon/lokis-hands">View on GitHub ↗</a>
           </div>
           <Image priority src="/hands.webp" width={1080} height={1080} sizes="(min-width: 768px) 50vw, 100vw" alt="Concept rendering of the pine-green controller beside a robotic hand pressing a key" />
@@ -42,7 +42,7 @@ export default function Hands() {
           </div>
           <div>
             <h2 className="font-serif text-3xl font-bold">Prefer a prebuilt box?</h2>
-            <p className="my-4 leading-relaxed">We plan to sell assembled controllers for people who want to skip the wiring and setup. Orders aren’t open yet. The software is free either way.</p>
+            <p className="my-4 leading-relaxed">Skip the wiring and firmware setup with an assembled controller. See the shop for availability. The software is free either way.</p><Link href="/hands/shop" className="font-semibold text-[#184b39] underline underline-offset-4">See the prebuilt controller →</Link>
           </div>
         </div>
         <p className="mt-10 border-t border-[#184b39]/30 pt-5 text-sm leading-relaxed">The software, firmware and build instructions are available under the <a className="underline" href="https://github.com/jackcanon/lokis-hands/blob/main/LICENSE">MIT License</a>. The names, logos and artwork are covered separately by our <a className="underline" href="https://github.com/jackcanon/lokis-hands/blob/main/BRAND.md">brand policy</a>.</p>
