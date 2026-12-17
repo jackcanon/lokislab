@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-const description = 'Loki’s Hands is a prototype controller that lets an AI agent test another computer using keyboard and mouse input.';
+const description = 'Loki’s Hands is an open-source prototype controller that lets an AI agent test another computer using keyboard and mouse input.';
 export const metadata = {
   title: 'Loki’s Hands | Loki’s Lab', description,
   alternates: { canonical: '/hands' },
@@ -16,8 +16,9 @@ export default function Hands() {
           <div className="px-6 py-12 lg:px-12">
             <p className="font-mono text-xs uppercase tracking-widest text-[#ffa47c]">Loki’s Hands · Prototype</p>
             <h1 className="my-6 font-serif text-5xl font-bold leading-none tracking-tight lg:text-7xl">Give your AI<br />agents hands.</h1>
-            <p className="max-w-md text-lg leading-relaxed">We’re building a controller that lets an AI agent on one computer use the keyboard and mouse on another.</p>
+            <p className="max-w-md text-lg leading-relaxed">Test software on a second computer with a supervised USB controller. The code is free, and you can try the simulator without hardware.</p>
             <a className="mt-8 inline-block rounded bg-[#ece5d8] px-5 py-3 font-semibold text-[#184b39] hover:bg-white" href="#how">How it works ↓</a>
+            <a className="ml-4 inline-block py-3 font-semibold underline underline-offset-4" href="https://github.com/jackcanon/lokis-hands">View on GitHub ↗</a>
           </div>
           <Image priority src="/hands.webp" width={1080} height={1080} sizes="(min-width: 768px) 50vw, 100vw" alt="Concept rendering of the pine-green controller beside a robotic hand pressing a key" />
         </div>
@@ -30,6 +31,21 @@ export default function Hands() {
           <p>A camera gives the agent a view of the mixer’s screen. It can check whether the mute indicator changed, then repeat the test after a software update.</p>
         </div>
         <p className="mt-8 border-t border-[#184b39]/30 pt-5 text-sm">The controller is in development. The robotic hand illustrates the idea. The device itself sends electronic input.</p>
+        <div className="mt-12 grid gap-8 border-t border-[#184b39]/30 pt-10 md:grid-cols-2">
+          <div>
+            <h2 className="font-serif text-3xl font-bold">Build your own</h2>
+            <p className="my-4 leading-relaxed">Start with the local simulator or assemble a controller with a Raspberry Pi, Pico H, Debug Probe, webcam and momentary switch. Hold the switch to enable keyboard and mouse input.</p>
+            <div className="flex flex-wrap gap-5 font-semibold text-[#184b39] underline underline-offset-4">
+              <a href="https://github.com/jackcanon/lokis-hands/tree/main/controller">Build guide ↗</a>
+              <a href="https://github.com/jackcanon/lokis-hands/tree/main/simulator">Try the simulator ↗</a>
+            </div>
+          </div>
+          <div>
+            <h2 className="font-serif text-3xl font-bold">Prefer a prebuilt box?</h2>
+            <p className="my-4 leading-relaxed">We plan to sell assembled controllers for people who want to skip the wiring and setup. Orders aren’t open yet. The software is free either way.</p>
+          </div>
+        </div>
+        <p className="mt-10 border-t border-[#184b39]/30 pt-5 text-sm leading-relaxed">The software, firmware and build instructions are available under the <a className="underline" href="https://github.com/jackcanon/lokis-hands/blob/main/LICENSE">MIT License</a>. The names, logos and artwork are covered separately by our <a className="underline" href="https://github.com/jackcanon/lokis-hands/blob/main/BRAND.md">brand policy</a>.</p>
         <Link className="mt-6 inline-block font-bold text-[#184b39] underline underline-offset-4" href="/test/results">Explore the agent leaderboard →</Link>
       </section>
     </main>
